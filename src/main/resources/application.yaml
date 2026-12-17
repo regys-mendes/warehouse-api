@@ -1,0 +1,14 @@
+spring:
+ application:
+  name: warehouse-api
+ datasource:
+  url: jdbc:postgresql://localhost:5433/warehousedb
+  username: postgres
+  password: warehouse_dev
+ jpa:
+  hibernate:
+   ddl-auto: validate
+
+
+jwt:
+ secret: ${JWT_SECRET:d4dae0bac054d19705a2d6dc8cb7b1495db2b911275725b181e76e3fd7f4149c}
