@@ -7,3 +7,8 @@ services:
       POSTGRES_PASSWORD: warehouse_dev
     ports:
       - "5433:5432"
+    volumes:
+      - warehouse-data:/var/lib/postgresql/data
+
+volumes:
+  warehouse-data:
