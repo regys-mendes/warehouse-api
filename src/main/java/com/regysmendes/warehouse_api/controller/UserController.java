@@ -1,7 +1,8 @@
 package com.regysmendes.warehouse_api.controller;
 
-import com.regysmendes.warehouse_api.dto.RegisterRequestDTO;
-import com.regysmendes.warehouse_api.entities.User;
+import com.regysmendes.warehouse_api.dto.request.LoginRequestDTO;
+import com.regysmendes.warehouse_api.dto.request.RegisterRequestDTO;
+import com.regysmendes.warehouse_api.dto.response.LoginResponseDTO;
 import com.regysmendes.warehouse_api.services.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/auth")
-public class UserController {
+public class  UserController {
 
     private final UserService service;
 
@@ -28,6 +29,12 @@ public class UserController {
         service.register(requestDTO);
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @PostMapping(value = "/login")
+    public ResponseEntity<LoginResponseDTO> userLogin(@Valid @RequestBody LoginRequestDTO requestDTO){
+        LoginResponseDTO responseDTO = service.login(requestDTO);
+        return ResponseEntity.ok().body(responseDTO);
     }
 
 }
